@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tmp
+
+# Node
+node_modules/
+dist/
+build/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Local configs
+phpcs.xml
+phpcs.xml.dist
+phpcs-*.csv
