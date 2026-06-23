@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name:       NXT Floating Chat Widget
- * Plugin URI:        https://nxtwebsite.com/wordpress/nxt-floating-chat-widget/
- * Description:       A lightweight, customizable floating chat button that opens WhatsApp with an optional pre-filled message. Position, size options, and optional click tracking.
- * Version:           1.0.0
+ * Plugin Name:       NXT Floating Chat
+ * Plugin URI:        https://nxtwebsite.com/wordpress/nxt-floating-chat/
+ * Description:       A lightweight WhatsApp floating chat button with NXT Cloud Chat profile integration.
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            NXT Website Solutions
+ * Author:            NXTWEBSITE
  * Author URI:        https://nxtwebsite.com/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,27 +16,16 @@
  * @package NXTFCW
  */
 
-if (!defined('ABSPATH')) exit;
+defined( 'ABSPATH' ) || exit;
 
-// Constants
-define('NXTFCW_VERSION', '1.0.0');
-define('NXTFCW_FILE', __FILE__);
-define('NXTFCW_DIR', plugin_dir_path(__FILE__));
-define('NXTFCW_URL', plugin_dir_url(__FILE__));
+define( 'NXTFCW_VERSION', '1.0.1' );
+define( 'NXTFCW_DIR', plugin_dir_path( __FILE__ ) );
+define( 'NXTFCW_URL', plugin_dir_url( __FILE__ ) );
 
-// Default options (snake_case per WP standards)
-function nxtfcw_default_options() {
-    return [
-        'phone'    => '1234567890',
-        'message'  => __('Hello! I need assistance.', 'nxt-floating-chat-widget'),
-        'position' => 'bottom-right', // bottom-right, bottom-left, top-right, top-left
-        'size'     => 'medium',       // small, medium, large
-        'tracking' => 0,              // 0=off, 1=on
-    ];
-}
+require_once NXTFCW_DIR . 'includes/class-nxtfcw-settings-dao.php';
+require_once NXTFCW_DIR . 'includes/class-nxtfcw-cloud-chat.php';
+require_once NXTFCW_DIR . 'includes/class-nxtfcw-frontend.php';
+require_once NXTFCW_DIR . 'admin/model/class-nxtfcw-admin.php';
 
-// Includes
-require_once NXTFCW_DIR . 'includes/settings-page.php';
-require_once NXTFCW_DIR . 'includes/enqueue.php';
-require_once NXTFCW_DIR . 'includes/frontend.php';
-require_once NXTFCW_DIR . 'includes/tracker.php';
+NXTFCW_Frontend::init();
+NXTFCW_Admin::init();
